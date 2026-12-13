@@ -2175,7 +2175,14 @@ std::string identify_rocm_arch_from_name(const std::string& device_name) {
         return "";
     }
 
-    if (device_lower.find("8050s") != std::string::npos ||
+    if (device_lower.find("radeon 740m") != std::string::npos ||
+        device_lower.find("radeon 760m") != std::string::npos ||
+        device_lower.find("radeon 780m") != std::string::npos) {
+        return "gfx1103";
+    }
+
+    if (device_lower.find("8040s") != std::string::npos ||
+        device_lower.find("8050s") != std::string::npos ||
         device_lower.find("8060s") != std::string::npos ||
         device_lower.find("8065s") != std::string::npos ||
         device_lower.find("device 1586") != std::string::npos) {
@@ -2187,7 +2194,8 @@ std::string identify_rocm_arch_from_name(const std::string& device_name) {
         return "gfx1150";
     }
 
-    if (device_lower.find("840m") != std::string::npos ||
+    if (device_lower.find("820m") != std::string::npos ||
+        device_lower.find("840m") != std::string::npos ||
         device_lower.find("860m") != std::string::npos) {
         return "gfx1152";
     }
