@@ -46,8 +46,8 @@ void option() {
     check(throws_invalid([] { parallel::requested("4"); }), "a string is refused");
     check(throws_invalid([] { parallel::requested(2.5); }), "a fraction is refused");
     check(parallel::recipe_supported("llamacpp") && parallel::recipe_supported("gufo") &&
-              parallel::recipe_supported("loom"),
-          "llama.cpp, gufo and Loom provide parallel requests");
+              parallel::recipe_supported("loom") && parallel::recipe_supported("snowllm"),
+          "llama.cpp, gufo, Loom and SnowLLM provide parallel requests");
     check(!parallel::recipe_supported("vllm") && !parallel::recipe_supported("flm"),
           "other recipes do not take the option");
 }
@@ -170,6 +170,14 @@ void reports() {
           "vLLM reports its batch limit");
     r = parallel::vllm_report({"vllm", "serve"}, 40960).to_json();
     check(!r.contains("requests") && r.value("kv", "") == "paged", "vLLM's default batch limit is not guessed");
+
+    const json health = {{"runtime_config", {{"max_num_seqs", 4}, {"max_model_len", 8192},
+                                             {"kv_capacity_tokens", 16384}}}};
+    r = parallel::snowllm_report(health).to_json();
+    check(r == json({{"requests", 4}, {"context_tokens", 8192}, {"kv", "paged"}, {"on_overflow", "queue"},
+                     {"verified", true}}),
+          "SnowLLM reports per-request capacity separately from the shared pool");
+    check(parallel::snowllm_report(nullptr).to_json().empty(), "missing SnowLLM health is optional");
 
     check(parallel::Report{}.to_json().empty(), "an empty report is an empty object");
 }

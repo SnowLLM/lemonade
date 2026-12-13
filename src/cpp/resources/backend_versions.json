@@ -96,6 +96,11 @@
         "v0.40.0": {
           "gufo-v0.40.0-windows-x86_64.zip": "sha256:0bd8fb79a800366dbce4d7bce344d02d9eacaa06fe29e2a97b9c742e4aab523e"
         }
+      },
+      "SnowLLM/SnowLLM": {
+        "v0.4.7": {
+          "SnowLLM-0.4.7-windows-x64.7z": "sha256:091839478a99e0f5a37089b705f71dc919c7cbec23ff9773d1f40313800d8179"
+        }
       }
     },
     "vllm": {
@@ -544,6 +549,9 @@
   },
   "ds4": {
     "rocm": "rocm-10.0@sha256:686650eed951f80d861905642b3d1d4347b44c0369aa2de5d1db1033bb72813f"
+  },
+  "snowllm": {
+    "rocm": "0.4.7@sha256:e7be62e0049a2b82c21df7a0fd89da99e1456c1264ba121af03d9c18a1897c20"
   },
   "therock": {
     "version": "10.2.0",

@@ -98,7 +98,8 @@ const RouteArg kParallelRequests{"parallel_requests", ArgIn::JsonBody,
     false, Support::Available,
     "Chat requests that run at the same time in total (`0` leaves it to the backend, usually one). Each request gets "
     "the whole `ctx_size`: `llamacpp` starts that many slots with a separate KV cache each, `gufo` "
-    "that many sessions, and `loom` that many rows on an elastic KV pool. An automatic `ctx_size` "
+    "that many sessions, `loom` that many rows on an elastic KV pool, and `snowllm` "
+    "that many sequences sharing a paged KV cache. An automatic `ctx_size` "
     "is shared among the requests. Takes effect on load. See `parallel` in "
     "[`GET /v1/health`](#get-v1health)."};
 const RouteArg kMergeArgs{"merge_args", ArgIn::JsonBody, {{"type", json::array({"boolean", "null"})}}, false, Support::Available,
@@ -219,7 +220,7 @@ public:
                 parallel != request_json.end() && !parallel->is_null() && *parallel != 0 &&
                 !lemon::parallel::recipe_supported(info.recipe)) {
                 write_openai_error(res, kArgInvalid,
-                                   "parallel_requests is available for llamacpp, gufo and loom chat models. "
+                                   "parallel_requests is available for llamacpp, gufo, loom and snowllm chat models. "
                                    "vLLM batches requests on its own; see --max-num-seqs.");
                 return;
             }

@@ -18,6 +18,7 @@ const RECIPE_PRIORITY = [
   'openmoss',
   'rocmfpx',
   'ryzenai-llm',
+  'snowllm',
   'sd-cpp',
   'strata',
   'thenoise',
@@ -42,7 +43,8 @@ const RECIPE_DISPLAY_NAMES = {
   acestep: 'ACE-Step',
   onnxruntime: 'ONNX Runtime',
   trellis: 'TRELLIS.2',
-  openmoss: 'OpenMOSS TTS'
+  openmoss: 'OpenMOSS TTS',
+  snowllm: 'SnowLLM'
 };
 /* END GENERATED: models-js-recipes */
 

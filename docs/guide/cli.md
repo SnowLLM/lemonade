@@ -517,6 +517,14 @@ The following options are available depending on the recipe being used:
 |--------|-------------|---------|
 | `--openmoss-device DEVICES` | GPU to use: CUDA0, CUDA1, ... or a GPU's uuid from system-info; auto selects automatically | `""` |
 | `--openmoss BACKEND` | OpenMOSS TTS backend to use | Auto-detected |
+
+#### SnowLLM (`snowllm` recipe)
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--ctx-size SIZE` | Context size for the model | auto |
+| `--snowllm-args ARGS` | Custom arguments to pass to SnowLLM | `""` |
+| `--parallel-requests SIZE` | Maximum concurrent requests sharing the KV cache (1-8, 0 keeps the SnowLLM default or custom setting) | `0` |
 <!-- END GENERATED: cli-recipe-options -->
 **Notes:**
 - Unspecified options will use the backend's default values

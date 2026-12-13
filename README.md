@@ -147,7 +147,7 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
   </thead>
   <tbody>
     <tr>
-      <td rowspan="22"><strong>Text generation</strong></td>
+      <td rowspan="23"><strong>Text generation</strong></td>
       <td rowspan="8"><code>llamacpp</code></td>
       <td><code>system</code></td>
       <td><code>x86_64</code>/ARM64 CPU, GPU</td>
@@ -266,6 +266,12 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
       <td rowspan="1"><code>gufo</code></td>
       <td><code>rocm</code>‡</td>
       <td>AMD Strix Halo</td>
+      <td>Windows, Linux</td>
+    </tr>
+    <tr>
+      <td rowspan="1"><code>snowllm</code></td>
+      <td><code>rocm</code>‡</td>
+      <td>AMD Ryzen APUs (gfx1103, gfx1150, gfx1151, gfx1152, gfx1153)</td>
       <td>Windows, Linux</td>
     </tr>
     <tr>

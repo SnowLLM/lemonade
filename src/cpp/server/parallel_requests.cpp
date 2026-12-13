@@ -138,7 +138,7 @@ std::string drop_legacy_parallel_pin(const std::string& llamacpp_args) {
 }
 
 bool recipe_supported(const std::string& recipe) {
-    return recipe == "llamacpp" || recipe == "gufo" || recipe == "loom";
+    return recipe == "llamacpp" || recipe == "gufo" || recipe == "loom" || recipe == "snowllm";
 }
 
 int total_llama_context(int per_request, int requests) {
@@ -271,6 +271,19 @@ Report vllm_report(const std::vector<std::string>& launch_args, std::int64_t con
     Report r;
     r.context_tokens = context_tokens;
     r.requests = whole_number(flag_value(launch_args, {"--max-num-seqs"}));
+    r.kv = "paged";
+    r.on_overflow = "queue";
+    return r;
+}
+
+Report snowllm_report(const json& health) {
+    const auto config = health.find("runtime_config");
+    if (config == health.end() || !config->is_object()) return {};
+    Report r;
+    const auto requests = count(*config, "max_num_seqs");
+    if (requests <= std::numeric_limits<int>::max()) r.requests = static_cast<int>(requests);
+    r.context_tokens = count(*config, "max_model_len");
+    r.verified = r.requests > 0 && r.context_tokens > 0;
     r.kv = "paged";
     r.on_overflow = "queue";
     return r;

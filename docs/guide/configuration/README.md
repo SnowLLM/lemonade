@@ -146,6 +146,9 @@ When `lemond` starts, effective configuration is resolved by deep-merging settin
     "vulkan_bin": "builtin",
     "width": 512
   },
+  "snowllm": {
+    "args": ""
+  },
   "strata": {
     "args": "",
     "backend": "auto",

@@ -1657,6 +1657,10 @@ jobs:
             install: "strata:rocm"
             script: server_llm.py
             extra_args: "--wrapped-server strata --backend rocm"
+          - name: snowllm
+            install: "snowllm:rocm"
+            script: server_llm.py
+            extra_args: "--wrapped-server snowllm --backend rocm"
           - name: loom
             runner: radeon-r9700
             install: "loom:hrx"
@@ -1768,6 +1772,10 @@ jobs:
             install: "gufo:rocm"
             script: server_llm.py
             extra_args: "--wrapped-server gufo --backend rocm"
+          - name: snowllm
+            install: "snowllm:rocm"
+            script: server_llm.py
+            extra_args: "--wrapped-server snowllm --backend rocm"
     env:
       LEMONADE_CI_MODE: "True"
       HF_TOKEN: ${{ secrets.HUGGINGFACE_ACCESS_TOKEN }}
