@@ -4472,5 +4472,146 @@
             "reasoning"
         ],
         "size": 2.6
+    },
+    "Qwen3.8-Flash-Next-SnowLLM": {
+        "checkpoints": {
+            "main": "unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL",
+            "mmproj": "unsloth/Qwen3.8-Flash-Next-GGUF:mmproj-BF16.gguf",
+            "preprocessor_config": "Qwen/Qwen3.8-Flash-Next:preprocessor_config.json",
+            "video_preprocessor_config": "Qwen/Qwen3.8-Flash-Next:video_preprocessor_config.json",
+            "draft": "unsloth/Qwen3.8-Flash-Next-GGUF:MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf"
+        },
+        "recipe": "snowllm",
+        "suggested": true,
+        "labels": [
+            "chat",
+            "reasoning",
+            "tool-calling",
+            "vision",
+            "mtp"
+        ],
+        "size": 107.1,
+        "min_resident_gb": 80.0,
+        "recipe_options": {
+            "snowllm_args": "--num-spec 7 --mtp-adaptive --mtp-prompt-lookup --mtp-tool-draft"
+        }
+    },
+    "Qwen3.6-35B-A3B-SnowLLM": {
+        "checkpoints": {
+            "main": "unsloth/Qwen3.6-35B-A3B-GGUF:Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+            "mmproj": "unsloth/Qwen3.6-35B-A3B-GGUF:mmproj-BF16.gguf",
+            "preprocessor_config": "Qwen/Qwen3.6-35B-A3B:preprocessor_config.json",
+            "video_preprocessor_config": "Qwen/Qwen3.6-35B-A3B:video_preprocessor_config.json",
+            "draft": "z-lab/Qwen3.6-35B-A3B-DFlash:model.safetensors",
+            "draft_config": "z-lab/Qwen3.6-35B-A3B-DFlash:config.json"
+        },
+        "recipe": "snowllm",
+        "suggested": true,
+        "labels": [
+            "chat",
+            "reasoning",
+            "tool-calling",
+            "vision",
+            "dflash"
+        ],
+        "size": 22.4,
+        "recipe_options": {
+            "snowllm_args": "--dflash-adaptive --mtp-prompt-lookup --mtp-tool-draft"
+        }
+    },
+    "Qwen4-35B-A3B-SnowLLM": {
+        "checkpoints": {
+            "main": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+            "mmproj": "unsloth/Qwen4-35B-A3B-GGUF:mmproj-F16.gguf",
+            "preprocessor_config": "Qwen/Qwen4-35B-A3B:preprocessor_config.json",
+            "video_preprocessor_config": "Qwen/Qwen4-35B-A3B:video_preprocessor_config.json"
+        },
+        "recipe": "snowllm",
+        "suggested": true,
+        "labels": [
+            "chat",
+            "reasoning",
+            "tool-calling",
+            "vision",
+            "mtp"
+        ],
+        "size": 34.6,
+        "min_resident_gb": 26.0,
+        "recipe_options": {
+            "snowllm_args": "--num-spec 31 --mtp-adaptive --mtp-prompt-lookup --mtp-tool-draft"
+        }
+    },
+    "Gemma-4-26B-A4B-it-SnowLLM": {
+        "checkpoints": {
+            "main": "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M",
+            "mmproj": "unsloth/gemma-4-26B-A4B-it-GGUF:mmproj-F16.gguf",
+            "draft": "bartowski/google_gemma-4-26B-A4B-it-GGUF:mtp-google_gemma-4-26B-A4B-it-Q8_0.gguf"
+        },
+        "recipe": "snowllm",
+        "suggested": true,
+        "labels": [
+            "chat",
+            "reasoning",
+            "tool-calling",
+            "vision",
+            "mtp"
+        ],
+        "size": 17.3,
+        "recipe_options": {
+            "snowllm_args": "--num-spec 15 --mtp-adaptive --mtp-prompt-lookup --mtp-tool-draft"
+        }
+    },
+    "Inkling-2-Mini-SnowLLM": {
+        "checkpoints": {
+            "main": "unsloth/Inkling-2-Mini-GGUF:Inkling-2-Mini-UD-Q4_K_XL.gguf",
+            "mmproj": "unsloth/Inkling-2-Mini-GGUF:mmproj-F16.gguf",
+            "draft": "unsloth/Inkling-2-Mini-GGUF:dspark-Inkling-2-Mini-Q8_0.gguf"
+        },
+        "recipe": "snowllm",
+        "suggested": true,
+        "labels": [
+            "chat",
+            "reasoning",
+            "tool-calling",
+            "vision",
+            "dspark"
+        ],
+        "size": 17.5,
+        "recipe_options": {
+            "snowllm_args": "--dflash-adaptive --mtp-prompt-lookup --mtp-tool-draft"
+        }
+    },
+    "MiniCPM5-15B-A2.5B-SnowLLM": {
+        "checkpoints": {
+            "main": "openbmb/MiniCPM5-15B-A2.5B-GGUF:MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+            "chat_template": "openbmb/MiniCPM5-15B-A2.5B:chat_template.jinja"
+        },
+        "recipe": "snowllm",
+        "suggested": true,
+        "labels": [
+            "chat",
+            "reasoning",
+            "tool-calling"
+        ],
+        "size": 8.5
+    },
+    "LFM2.5-8B-A1B-SnowLLM": {
+        "checkpoints": {
+            "main": "LiquidAI/LFM2.5-8B-A1B-GGUF:LFM2.5-8B-A1B-Q4_K_M.gguf",
+            "draft": "LiquidAI/LFM2.5-8B-A1B-DSpark-GGUF:LFM2.5-8B-A1B-DSpark-Q8_0.gguf"
+        },
+        "recipe": "snowllm",
+        "suggested": true,
+        "labels": [
+            "chat",
+            "reasoning",
+            "tool-calling",
+            "dspark"
+        ],
+        "size": 5.1,
+        "recipe_options": {
+            "parallel_requests": 1,
+            "snowllm_args": "--max-num-batched-tokens 512 --num-spec 0 --dflash-block 9 --dspark-adaptive --mtp-prompt-lookup --mtp-tool-draft"
+        }
     }
 }
