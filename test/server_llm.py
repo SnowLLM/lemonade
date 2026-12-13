@@ -170,6 +170,7 @@ class LLMTests(ServerTestBase):
             "llamacpp-hrx",
             "gufo",
             "loom",
+            "snowllm",
             "vllm",
         }:
             context = getattr(completion, "x_lemonade_context", None)
@@ -273,7 +274,13 @@ class LLMTests(ServerTestBase):
 
         complete_response = ""
         chunk_count = 0
-        expect_context = get_current_config()[0] in {"llamacpp", "gufo", "loom", "vllm"}
+        expect_context = get_current_config()[0] in {
+            "llamacpp",
+            "gufo",
+            "loom",
+            "snowllm",
+            "vllm",
+        }
         final_context = None
         for chunk in stream:
             context = getattr(chunk, "x_lemonade_context", None)

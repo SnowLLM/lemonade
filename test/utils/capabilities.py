@@ -216,6 +216,27 @@ CAPABILITIES = {
             "chat_extra_body": {"enable_thinking": False},
             "responses_extra_body": {"reasoning": {"effort": "none"}},
         },
+        "snowllm": {
+            "backends": ["rocm"],
+            "supports": {
+                "chat_completions": True,
+                "chat_completions_streaming": True,
+                "chat_completions_async": True,
+                "completions": True,
+                "completions_streaming": True,
+                "completions_async": True,
+                "responses_api": True,
+                "responses_api_streaming": True,
+                "tool_calls": True,
+                "tool_calls_streaming": True,
+                "stop_parameter": True,
+            },
+            "test_models": {
+                "llm": "Qwen3.6-35B-A3B-SnowLLM",
+            },
+            "chat_extra_body": {"enable_thinking": False},
+            "responses_extra_body": {"reasoning": {"effort": "none"}},
+        },
         "ryzenai": {
             "backends": ["npu"],
             "supports": {
