@@ -88,7 +88,7 @@ Response::Response(json& request, const std::string& recipe, std::int64_t capaci
     // it in its own wrapper. Cloud also injects it for the OpenAI wire. Other
     // backends must not receive new arguments they may reject. Do not repair
     // malformed client options.
-    if (!streaming || !(llama_ || gufo_ || recipe == "loom" || recipe == "cloud")) return;
+    if (!streaming || !(llama_ || gufo_ || recipe == "loom" || recipe == "snowllm" || recipe == "cloud")) return;
     if (request.contains("stream_options") && !request["stream_options"].is_object()) return;
     auto& options = request["stream_options"];
     if (options.is_null()) options = json::object();

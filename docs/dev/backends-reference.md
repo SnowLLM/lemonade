@@ -24,6 +24,7 @@ the generator instead. Prose outside the markers is preserved. -->
 | `rocmfpx` | ROCm FPX | no | yes | rocm |
 | `ryzenai-llm` | Ryzen AI LLM | no | yes | npu |
 | `sd-cpp` | StableDiffusion.cpp | yes | no | cpu, cuda, metal, rocm, vulkan |
+| `snowllm` | SnowLLM | no | yes | rocm |
 | `strata` | Strata | yes | yes | cuda, metal, rocm, sycl |
 | `thenoise` | TheNoise | yes | no | cuda, rocm |
 | `thinksound` | ThinkSound | yes | no | cuda, rocm, vulkan |
@@ -74,6 +75,8 @@ Each backend has a tier and a format; see [Backend Tiers and Formats](../api/lem
 | `sd-cpp` | vulkan | core | native | linux, windows | amd_gpu; cpu (x86_64); nvidia_gpu |
 | `sd-cpp` | rocm | core | native | linux, windows | amd_gpu (gfx103X, gfx110X, gfx1150, gfx1151, gfx1152, gfx120X) |
 | `sd-cpp` | cpu | core | native | linux, windows | cpu (x86_64) |
+| `snowllm` | rocm | guest | container | linux | amd_gpu (gfx1103, gfx1150, gfx1151, gfx1152, gfx1153) |
+| `snowllm` | rocm | guest | python | windows | amd_gpu (gfx1103, gfx1150, gfx1151, gfx1152, gfx1153) |
 | `strata` | cuda | experimental | python | linux, windows | nvidia_gpu (sm_120, sm_75, sm_86, sm_89) |
 | `strata` | rocm | experimental | python | linux, windows | amd_gpu (gfx1030, gfx1031, gfx1100, gfx1101, gfx1102, gfx1151, gfx1200, gfx1201) |
 | `strata` | sycl | experimental | python | linux | intel_gpu (arc) |
@@ -203,6 +206,14 @@ Each backend has a tier and a format; see [Backend Tiers and Formats](../api/lem
 | `video_frames` | — | SIZE | 33 | Number of video frames |
 | `fps` | — | SIZE | 16 | Video frames per second |
 | `soft_pixel_cap` | — | SIZE | 0 | Largest output area, in pixels, that images/edits infers from the first reference image when size is omitted (0 = server default) |
+
+#### `snowllm` — SnowLLM
+
+| Option | CLI flag | Type | Default | Description |
+|--------|----------|------|---------|-------------|
+| `ctx_size` | `--ctx-size` | SIZE | -1 | Context size for the model |
+| `snowllm_args` | `--snowllm-args` | ARGS | "" | Custom arguments to pass to SnowLLM |
+| `parallel_requests` | `--parallel-requests` | SIZE | 0 | Maximum concurrent requests sharing the KV cache (1-8, 0 keeps the SnowLLM default or custom setting) |
 
 #### `strata` — Strata
 

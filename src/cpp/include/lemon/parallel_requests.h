@@ -46,7 +46,7 @@ struct Report {
     std::int64_t context_tokens = 0;  // context each request may use; 0 = unknown
     // per_request: each request has its own reserved context.
     // shared: one pool that may not hold every request at full context.
-    // paged: continuous batching over a paged cache (vLLM).
+    // paged: continuous batching over a paged cache (vLLM, SnowLLM).
     std::string kv;
     // What a shared or paged pool does when it is full: "queue" (the request
     // waits) or "error" (the request fails). Empty when not applicable or unknown.
@@ -70,6 +70,8 @@ Report gufo_report(const json& props, const std::vector<std::string>& launch_arg
 Report loom_report(int requests, std::int64_t context_tokens);
 // vLLM: continuous batching; --max-num-seqs when the launch arguments set it.
 Report vllm_report(const std::vector<std::string>& launch_args, std::int64_t context_tokens);
+// SnowLLM: /health reports the per-request limit separately from the shared KV pool.
+Report snowllm_report(const json& health);
 
 // gufo: the arguments that start `requests` sessions (none for 0). Throws when
 // gufo_args already sets the session count.
